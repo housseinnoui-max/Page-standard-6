@@ -1,0 +1,191 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>shopix</title>
+  <style>
+  body {
+    background: linear-gradient(135deg, #ffb98a, #0e1a33);
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+  }header img { border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 250px; display: block; margin: 0 auto; transform: rotate(3deg); }
+
+form { background: rgba(255, 255, 255, 0.15); padding: 25px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.25); backdrop-filter: blur(8px); }
+
+input, select, textarea { width: 100%; padding: 12px; border: 2px solid #ffb98a; border-radius: 12px; margin-bottom: 12px; font-size: 16px; background: rgba(255,255,255,0.35); color: #000; transition: 0.3s; }
+
+input:focus, select:focus, textarea:focus { border-color: #ff8c42; box-shadow: 0 0 8px rgba(255,140,66,0.7); outline: none; }
+
+button { background: #ff8c42; color: #fff; border: none; padding: 14px; font-size: 18px; width: 100%; border-radius: 14px; cursor: pointer; transition: 0.3s; }
+
+button:hover { background: #e6762e; } </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="shopix.jpg" alt="shopix"></header><div class="card" role="main">
+  <form id="orderForm" autocomplete="on">
+
+    <div>
+      <label for="fname">الاسم</label>
+      <input id="fname" name="first_name" required minlength="2" placeholder="مثال: محمد" />
+    </div>
+
+    <div>
+      <label for="lname">اللقب</label>
+      <input id="lname" name="last_name" required minlength="2" placeholder="مثال: بن علي" />
+    </div>
+
+    <div>
+      <label for="phone">رقم الهاتف</label>
+      <input id="phone" name="phone" required pattern="^[0-9+\-\s()]{6,20}$" placeholder="مثال: 0555 123 456" />
+    </div>
+
+    <div>
+      <label for="state">الولاية</label>
+      <select id="state" name="state" required>
+        <option value="">اختر الولاية</option>
+        <option>أدرار</option>
+        <option>الشلف</option>
+        <option>الأغواط</option>
+        <option>أم البواقي</option>
+        <option>باتنة</option>
+        <option>بجاية</option>
+        <option>بسكرة</option>
+        <option>بشار</option>
+        <option>البليدة</option>
+        <option>البويرة</option>
+        <option>تمنراست</option>
+        <option>تبسة</option>
+        <option>تلمسان</option>
+        <option>تيارت</option>
+        <option>تيزي وزو</option>
+        <option>الجزائر</option>
+        <option>الجلفة</option>
+        <option>جيجل</option>
+        <option>سطيف</option>
+        <option>سعيدة</option>
+        <option>سكيكدة</option>
+        <option>سيدي بلعباس</option>
+        <option>عنابة</option>
+        <option>قالمة</option>
+        <option>قسنطينة</option>
+        <option>المدية</option>
+        <option>مستغانم</option>
+        <option>المسيلة</option>
+        <option>معسكر</option>
+        <option>ورقلة</option>
+        <option>وهران</option>
+        <option>البيض</option>
+        <option>إليزي</option>
+        <option>برج بوعريريج</option>
+        <option>بومرداس</option>
+        <option>الطارف</option>
+        <option>تندوف</option>
+        <option>تيسمسيلت</option>
+        <option>الوادي</option>
+        <option>خنشلة</option>
+        <option>سوق أهراس</option>
+        <option>تيبازة</option>
+        <option>ميلة</option>
+        <option>عين الدفلى</option>
+        <option>النعامة</option>
+        <option>عين تموشنت</option>
+        <option>غرداية</option>
+        <option>غليزان</option>
+        <option>تيميمون</option>
+        <option>برج باجي مختار</option>
+        <option>أولاد جلال</option>
+        <option>بني عباس</option>
+        <option>إن صالح</option>
+        <option>إن قزام</option>
+        <option>تقرت</option>
+        <option>جانت</option>
+        <option>المغير</option>
+        <option>المنيعة</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <label for="city">المدينة</label>
+      <input id="city" name="city" required placeholder="المدينة" />
+    </div>
+
+    <div class="full">
+      <label for="note">ملاحظة / عنوان التوصيل (اختياري)</label>
+      <textarea id="note" name="note" rows="3" placeholder="مثال: قرب المسجد - رقم الطابق"></textarea>
+    </div>
+
+    <div class="full actions">
+      <div style="flex:1">
+        <div class="note">سيتم إرسال طلبك بعد تعبئة جميع المعلومات.</div>
+        <div id="message"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="submit" id="submitBtn">اطلب الآن</button>
+        <button type="button" id="clearBtn" style="background:#eee;color:#222">مسح</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+  </div>  <script>
+    const FORM_ENDPOINT = "";
+
+    const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const msg = document.getElementById("message");
+
+    clearBtn.addEventListener("click", () => {
+      form.reset();
+      msg.textContent = "";
+      msg.className = "";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      msg.className = "";
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جارٍ الإرسال...";
+
+      const data = new FormData(form);
+      data.append("source","shopix");
+
+      try {
+        if (FORM_ENDPOINT && FORM_ENDPOINT !== "THIS_FORM_ENDPOINT") {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: data
+          });
+
+          if (res.ok) {
+            msg.textContent = "تم إرسال الطلب بنجاح";
+            msg.className = "success";
+            form.reset();
+          } else {
+            msg.textContent = "خطأ أثناء الإرسال";
+            msg.className = "error";
+          }
+        } else {
+          const values = Object.fromEntries(data.entries());
+          const subject = encodeURIComponent("طلب جديد - shopix");
+          const body = encodeURIComponent(
+            `الاسم: ${values.first_name}\nاللقب: ${values.last_name}\nالهاتف: ${values.phone}\nالولاية: ${values.state}\nالمدينة: ${values.city}\nالملاحظة: ${values.note || "-"}\n`
+          );
+          const mailto = `mailto:Housseinnoui44@gmail.com?subject=${subject}&body=${body}`;
+          window.location
